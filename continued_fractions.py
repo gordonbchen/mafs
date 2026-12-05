@@ -14,17 +14,22 @@ def euclid(a: int, b: int) -> list[int]:
         if (b == 0): break
     return ai
 
-def forward_cf(args):
-    ai = euclid(args.a, args.b)
-    print(ai)
-
+def make_table(ai: list[int]):
     pi = [0, 1]
     qi = [1, 0]
+    r = []
     for a in ai:
         pi.append(a*pi[-1] + pi[-2])
         qi.append(a*qi[-1] + qi[-2])
+        r.append(pi[-1] / qi[-1])
     print(pi)
     print(qi)
+    print(r)
+
+def forward_cf(args):
+    ai = euclid(args.a, args.b)
+    print(ai)
+    make_table(ai)
 
 def reverse_cf(args):
     p = 1
@@ -34,6 +39,7 @@ def reverse_cf(args):
         q = p
         p = p_new
     print(p, q)
+    make_table(args.a)
 
 
 if __name__ == "__main__":
