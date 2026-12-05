@@ -1,3 +1,4 @@
+import sys
 from argparse import ArgumentParser
 
 
@@ -13,13 +14,7 @@ def euclid(a: int, b: int) -> list[int]:
         if (b == 0): break
     return ai
 
-
-if __name__ == "__main__":
-    parser = ArgumentParser()
-    parser.add_argument("a", type=int)
-    parser.add_argument("b", type=int)
-    args = parser.parse_args()
-
+def forward_cf(args):
     ai = euclid(args.a, args.b)
     print(ai)
 
@@ -30,3 +25,34 @@ if __name__ == "__main__":
         qi.append(a*qi[-1] + qi[-2])
     print(pi)
     print(qi)
+
+def reverse_cf(args):
+    p = 1
+    q = 0
+    for a in reversed(args.a):
+        p_new = a*p + q
+        q = p
+        p = p_new
+    print(p, q)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser()
+    subparsers = parser.add_subparsers(dest="mode")
+
+    forward_parser = subparsers.add_parser("f")
+    forward_parser.add_argument("a", type=int)
+    forward_parser.add_argument("b", type=int)
+    forward_parser.set_defaults(func=forward_cf)
+
+    reverse_parser = subparsers.add_parser("r")
+    reverse_parser.add_argument("a", nargs="+", type=int)
+    reverse_parser.set_defaults(func=reverse_cf)
+
+    valid_modes = {"f", "r"}
+    if len(sys.argv) == 1 or ((sys.argv[1] not in valid_modes) and
+                              (sys.argv[1] not in {"-h", "--help"})):
+        sys.argv.insert(1, "f")
+
+    args = parser.parse_args()
+    args.func(args)
