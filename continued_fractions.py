@@ -14,17 +14,20 @@ def euclid(a: int, b: int) -> list[int]:
         if (b == 0): break
     return ai
 
-def make_table(ai: list[int]):
+def make_table(ai: list[int], d: int | None = None):
     pi = [0, 1]
     qi = [1, 0]
     r = []
+    pell = []
     for a in ai:
         pi.append(a*pi[-1] + pi[-2])
         qi.append(a*qi[-1] + qi[-2])
         r.append(pi[-1] / qi[-1])
+        if d: pell.append(pi[-1]*pi[-1] - d*qi[-1]*qi[-1])
     print(pi)
     print(qi)
     print(r)
+    if d: print(pell)
 
 def forward_cf(args):
     ai = euclid(args.a, args.b)
@@ -39,7 +42,7 @@ def reverse_cf(args):
         q = p
         p = p_new
     print(p, q)
-    make_table(args.a)
+    make_table(args.a, args.d)
 
 
 if __name__ == "__main__":
@@ -53,6 +56,7 @@ if __name__ == "__main__":
 
     reverse_parser = subparsers.add_parser("r")
     reverse_parser.add_argument("a", nargs="+", type=int)
+    reverse_parser.add_argument("-d", type=int)
     reverse_parser.set_defaults(func=reverse_cf)
 
     valid_modes = {"f", "r"}
